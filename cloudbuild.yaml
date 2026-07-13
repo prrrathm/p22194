@@ -24,12 +24,18 @@ steps:
     args: ['build', '-f', 'Dockerfile.searxng', '-t', 'gcr.io/$PROJECT_ID/searxng', '.']
     id: build-searxng
 
+  # Build video-gen-svc
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-f', 'Dockerfile.video-gen-svc', '-t', 'gcr.io/$PROJECT_ID/video-gen-svc', '.']
+    id: build-video-gen-svc
+
 images:
   - 'gcr.io/$PROJECT_ID/users'
   - 'gcr.io/$PROJECT_ID/god-svc'
   - 'gcr.io/$PROJECT_ID/api-gateway'
   - 'gcr.io/$PROJECT_ID/find-my-trip'
   - 'gcr.io/$PROJECT_ID/searxng'
+  - 'gcr.io/$PROJECT_ID/video-gen-svc'
 
 options:
   logging: CLOUD_LOGGING_ONLY

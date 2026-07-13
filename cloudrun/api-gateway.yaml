@@ -4,26 +4,42 @@ metadata:
   name: api-gateway
   annotations:
     run.googleapis.com/launch-stage: BETA
+    run.googleapis.com/ingress: all
 spec:
   template:
     metadata:
       annotations:
-        run.googleapis.com/cpu-throttling: "true"
+        run.googleapis.com/cpu-throttling: "false"
         autoscaling.knative.dev/minScale: "0"
-        autoscaling.knative.dev/maxScale: "5"
+        autoscaling.knative.dev/maxScale: "3"
     spec:
-      containerConcurrency: 100
+      containerConcurrency: 80
       containers:
       - image: gcr.io/PROJECT_ID/api-gateway
         ports:
         - containerPort: 8080
         env:
-        - name: GATEWAY_SERVER_ADDR
+        - name: GATEWAY_ADDR
           value: ":8080"
         - name: GATEWAY_LOG_FORMAT
           value: "json"
         - name: GATEWAY_LOG_LEVEL
           value: "info"
+        - name: GATEWAY_UPSTREAM_USERS_URL
+          value: "https://users-766511188075.asia-south2.run.app"
+        - name: GATEWAY_UPSTREAM_FIND_MY_TRIP_URL
+          value: "https://find-my-trip-766511188075.asia-south2.run.app"
+        - name: GATEWAY_UPSTREAM_GOD_SVC_URL
+          value: "https://god-svc-766511188075.asia-south2.run.app"
+        - name: GATEWAY_UPSTREAM_SEARXNG_URL
+          value: "https://searxng-766511188075.asia-south2.run.app"
+        - name: GATEWAY_UPSTREAM_VIDEO_GEN_URL
+          value: "https://video-gen-svc-766511188075.asia-south2.run.app"
+        - name: GATEWAY_AUTH_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              key: "latest"
+              name: jwt-secret
         resources:
           limits:
             cpu: "1"

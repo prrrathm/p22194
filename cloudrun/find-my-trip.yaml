@@ -4,7 +4,7 @@ metadata:
   name: find-my-trip
   annotations:
     run.googleapis.com/launch-stage: BETA
-    run.googleapis.com/ingress: internal
+    run.googleapis.com/ingress: all
 spec:
   template:
     metadata:
@@ -15,12 +15,31 @@ spec:
     spec:
       containerConcurrency: 80
       containers:
-      - image: gcr.io/p22194/find-my-trip
+      - image: gcr.io/PROJECT_ID/find-my-trip
         ports:
         - containerPort: 8080
         env:
         - name: AGENT_MODEL
           value: "llama3.2"
+        - name: AGENT_URL
+          valueFrom:
+            secretKeyRef:
+              key: "latest"
+              name: agent-url
+        - name: AGENT_API_KEY
+          valueFrom:
+            secretKeyRef:
+              key: "latest"
+              name: agent-api-key
+        - name: USERS_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              key: "latest"
+              name: jwt-secret
+        - name: TAVILY_API_KEY
+          value: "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"
+        - name: SEARCH_XNG_URL
+          value: "https://searxng-766511188075.asia-south2.run.app"
         resources:
           limits:
             cpu: "1"

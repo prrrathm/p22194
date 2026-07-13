@@ -90,6 +90,21 @@ tasks:
     cmds:
       - cd clients/find-my-trip-client && bun run dev
 
+  dev-client-video-gen:
+    desc: Run Video Gen client dev
+    cmds:
+      - cd clients/video-gen-client && bun run dev
+
+  run-service-video-gen:
+    desc: Run Video Gen service
+    cmds:
+      - cd services/video-gen-svc && set -a && . ../../.env && set +a && go run .
+
+  dev-service-video-gen:
+    desc: Run Video Gen service dev
+    cmds:
+      - cd services/video-gen-svc && air
+
   run-service-find-my-trip:
     desc: Run Find My Trip service
     cmds:
@@ -101,9 +116,11 @@ tasks:
       - cd services/find-my-trip && .venv/bin/uvicorn main:app --port 8000 --reload
 
   dev:
-    desc: Run all services concurrently (gateway, kitchen, mail, client)
+    desc: Run all services concurrently
     deps:
       - dev-gateway
       - dev-service-kitchen
       - dev-service-mail
+      - dev-service-video-gen
       - dev-client-kitchen
+      - dev-client-video-gen

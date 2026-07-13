@@ -1,0 +1,39 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: video-gen-svc
+  annotations:
+    run.googleapis.com/launch-stage: BETA
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/cpu-throttling: "false"
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "3"
+    spec:
+      containerConcurrency: 80
+      containers:
+      - image: gcr.io/PROJECT_ID/video-gen-svc
+        ports:
+        - containerPort: 8080
+        env:
+        - name: VIDEO_GEN_ADDR
+          value: ":8080"
+        - name: VIDEO_GEN_LOG_FORMAT
+          value: "json"
+        - name: VIDEO_GEN_LOG_LEVEL
+          value: "info"
+        - name: VIDEO_GEN_MONGO_URI
+          valueFrom:
+            secretKeyRef:
+              key: "latest"
+              name: mongo-uri
+        resources:
+          limits:
+            cpu: "1"
+            memory: "512Mi"
+  traffic:
+  - latestRevision: true
+    percent: 100

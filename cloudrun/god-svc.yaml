@@ -4,12 +4,12 @@ metadata:
   name: god-svc
   annotations:
     run.googleapis.com/launch-stage: BETA
-    run.googleapis.com/ingress: internal
+    run.googleapis.com/ingress: all
 spec:
   template:
     metadata:
       annotations:
-        run.googleapis.com/cpu-throttling: "true"
+        run.googleapis.com/cpu-throttling: "false"
         autoscaling.knative.dev/minScale: "0"
         autoscaling.knative.dev/maxScale: "3"
     spec:
@@ -27,6 +27,11 @@ spec:
           value: "json"
         - name: GOD_LOG_LEVEL
           value: "info"
+        - name: GOD_MONGO_URI
+          valueFrom:
+            secretKeyRef:
+              key: "latest"
+              name: mongo-uri
         resources:
           limits:
             cpu: "1"

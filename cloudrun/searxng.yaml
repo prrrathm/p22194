@@ -4,7 +4,7 @@ metadata:
   name: searxng
   annotations:
     run.googleapis.com/launch-stage: BETA
-    run.googleapis.com/ingress: internal
+    run.googleapis.com/ingress: all
 spec:
   template:
     metadata:
@@ -21,6 +21,11 @@ spec:
         env:
         - name: SEARXNG_PORT
           value: "8080"
+        - name: SEARXNG_SECRET
+          valueFrom:
+            secretKeyRef:
+              key: "latest"
+              name: searxng-secret
         resources:
           limits:
             cpu: "1"

@@ -5,6 +5,7 @@ use (
 	./mdb-schemas
 	./services/kitchen
 	./services/mail
-	./services/users
 	./services/p22194-god-svc
+	./services/users
+	./services/video-gen-svc
 )

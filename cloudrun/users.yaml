@@ -4,12 +4,12 @@ metadata:
   name: users
   annotations:
     run.googleapis.com/launch-stage: BETA
-    run.googleapis.com/ingress: internal
+    run.googleapis.com/ingress: all
 spec:
   template:
     metadata:
       annotations:
-        run.googleapis.com/cpu-throttling: "true"
+        run.googleapis.com/cpu-throttling: "false"
         autoscaling.knative.dev/minScale: "0"
         autoscaling.knative.dev/maxScale: "3"
     spec:
@@ -25,6 +25,16 @@ spec:
           value: "json"
         - name: USERS_LOG_LEVEL
           value: "info"
+        - name: USERS_MONGO_URI
+          valueFrom:
+            secretKeyRef:
+              key: "latest"
+              name: mongo-uri
+        - name: USERS_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              key: "latest"
+              name: jwt-secret
         resources:
           limits:
             cpu: "1"

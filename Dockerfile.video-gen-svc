@@ -1,0 +1,12 @@
+FROM golang:1.26-bookworm AS builder
+WORKDIR /src
+COPY mdb-schemas/ ./mdb-schemas/
+COPY services/video-gen-svc/ ./services/video-gen-svc/
+WORKDIR /src/services/video-gen-svc
+RUN GOWORK=off go mod download
+RUN GOWORK=off CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/video-gen-svc .
+
+FROM gcr.io/distroless/static-debian12
+COPY --from=builder /out/video-gen-svc /video-gen-svc
+EXPOSE 8080
+CMD ["/video-gen-svc"]
