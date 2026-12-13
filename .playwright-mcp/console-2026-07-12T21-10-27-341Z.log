@@ -1,0 +1,2 @@
+[     622ms] ReferenceError: jQuery is not defined
+    at https://www.visualsclipping.com/wp-content/plugins/bwe-reviews/assets/js/frontend.min.js?ver=1.0.0:1:1

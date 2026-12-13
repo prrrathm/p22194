@@ -1,0 +1,126 @@
+- generic [active] [ref=f4e1]:
+  - generic [ref=f4e3]:
+    - generic [ref=f4e4]:
+      - link [ref=f4e5] [cursor=pointer]:
+        - /url: /
+        - img "logo" [ref=f4e6]
+      - list [ref=f4e7]:
+        - listitem [ref=f4e8]:
+          - button [ref=f4e9] [cursor=pointer]
+        - listitem [ref=f4e12]:
+          - button [ref=f4e13] [cursor=pointer]
+    - generic [ref=f4e17]:
+      - list [ref=f4e18]:
+        - listitem [ref=f4e19] [cursor=pointer]
+        - listitem [ref=f4e22]:
+          - img "program badges" [ref=f4e23]
+        - listitem [ref=f4e24] [cursor=pointer]:
+          - link "LinkedIn" [ref=f4e25]:
+            - /url: https://www.linkedin.com/in/pratham-sharma-278aab212/
+        - listitem [ref=f4e26] [cursor=pointer]:
+          - link "Twitter" [ref=f4e27]:
+            - /url: https://twitter.com/prrrathm
+        - listitem [ref=f4e28] [cursor=pointer]:
+          - link "Github" [ref=f4e29]:
+            - /url: https://github.com/prrrathm
+        - listitem [ref=f4e30] [cursor=pointer]:
+          - link "Instagram" [ref=f4e31]:
+            - /url: https://instagram.com/prrrathm
+      - generic [ref=f4e32]: Let's connect
+  - main [ref=f4e34]:
+    - generic [ref=f4e35]:
+      - generic [ref=f4e36]:
+        - heading "Hello! I'm Pratham." [level=1] [ref=f4e37]
+        - heading "FullStack Developer" [level=1] [ref=f4e38]
+      - paragraph [ref=f4e40]: I'm a Frontend Developer working from Delhi. Started learning web development when I was 14, ever since then I've been building interfaces with state of the art, scalable technologies.
+    - generic [ref=f4e41]:
+      - heading "Projects" [level=2] [ref=f4e43]
+      - generic [ref=f4e45]:
+        - link "Visuals Clipping Portfolio website of Visuals Clipping. Next.js Tailwind View Project" [ref=f4e47] [cursor=pointer]:
+          - /url: https://www.visualsclipping.com/
+          - generic [ref=f4e48]:
+            - heading "Visuals Clipping" [level=3] [ref=f4e49]
+            - paragraph [ref=f4e50]: Portfolio website of Visuals Clipping.
+            - generic [ref=f4e51]:
+              - generic [ref=f4e52]: Next.js
+              - generic [ref=f4e53]: Tailwind
+            - generic [ref=f4e54]: View Project
+        - link "Spotify Analysis Analysis of a spotify playlist containing songs from albums of different genres, languages and industries. Python Jupyter Pandas View Project" [ref=f4e59] [cursor=pointer]:
+          - /url: https://github.com/prrrathm/spotipy-analysis
+          - generic [ref=f4e60]:
+            - heading "Spotify Analysis" [level=3] [ref=f4e61]
+            - paragraph [ref=f4e62]: Analysis of a spotify playlist containing songs from albums of different genres, languages and industries.
+            - generic [ref=f4e63]:
+              - generic [ref=f4e64]: Python
+              - generic [ref=f4e65]: Jupyter
+              - generic [ref=f4e66]: Pandas
+            - generic [ref=f4e67]: View Project
+        - link "SPIE ANDC Official website of SPIE ANDC one of very few student Chapter ofthe esteemed international organisation Next.js Tailwind Strapi View Project" [ref=f4e72] [cursor=pointer]:
+          - /url: https://spie-next.vercel.app/
+          - generic [ref=f4e73]:
+            - heading "SPIE ANDC" [level=3] [ref=f4e74]
+            - paragraph [ref=f4e75]: Official website of SPIE ANDC one of very few student Chapter ofthe esteemed international organisation
+            - generic [ref=f4e76]:
+              - generic [ref=f4e77]: Next.js
+              - generic [ref=f4e78]: Tailwind
+              - generic [ref=f4e79]: Strapi
+            - generic [ref=f4e80]: View Project
+    - generic [ref=f4e84]:
+      - heading "Blog" [level=2] [ref=f4e86]
+      - generic [ref=f4e88]:
+        - link "2025-01-15 8 min read Building Scalable APIs with Next.js A deep dive into building production-ready APIs using Next.js API routes, including authentication, rate limiting, and database integration. Next.js API Backend" [ref=f4e89] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=f4e91]:
+            - generic [ref=f4e92]:
+              - generic [ref=f4e93]: 2025-01-15
+              - generic [ref=f4e95]: 8 min read
+            - heading "Building Scalable APIs with Next.js" [level=3] [ref=f4e96]
+            - paragraph [ref=f4e97]: A deep dive into building production-ready APIs using Next.js API routes, including authentication, rate limiting, and database integration.
+            - generic [ref=f4e98]:
+              - generic [ref=f4e99]: Next.js
+              - generic [ref=f4e100]: API
+              - generic [ref=f4e101]: Backend
+        - link "2025-01-10 6 min read The Future of Web Development in 2025 Exploring upcoming trends in web development including AI-powered tools, edge computing, and the evolution of JavaScript frameworks. Web Dev Trends JavaScript" [ref=f4e102] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=f4e104]:
+            - generic [ref=f4e105]:
+              - generic [ref=f4e106]: 2025-01-10
+              - generic [ref=f4e108]: 6 min read
+            - heading "The Future of Web Development in 2025" [level=3] [ref=f4e109]
+            - paragraph [ref=f4e110]: Exploring upcoming trends in web development including AI-powered tools, edge computing, and the evolution of JavaScript frameworks.
+            - generic [ref=f4e111]:
+              - generic [ref=f4e112]: Web Dev
+              - generic [ref=f4e113]: Trends
+              - generic [ref=f4e114]: JavaScript
+        - link "2025-01-05 10 min read Mastering TypeScript Generics A comprehensive guide to understanding and using TypeScript generics effectively in your projects. TypeScript Tutorial Programming" [ref=f4e115] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=f4e117]:
+            - generic [ref=f4e118]:
+              - generic [ref=f4e119]: 2025-01-05
+              - generic [ref=f4e121]: 10 min read
+            - heading "Mastering TypeScript Generics" [level=3] [ref=f4e122]
+            - paragraph [ref=f4e123]: A comprehensive guide to understanding and using TypeScript generics effectively in your projects.
+            - generic [ref=f4e124]:
+              - generic [ref=f4e125]: TypeScript
+              - generic [ref=f4e126]: Tutorial
+              - generic [ref=f4e127]: Programming
+    - generic [ref=f4e130]:
+      - generic [ref=f4e131]:
+        - link "Github" [ref=f4e132] [cursor=pointer]:
+          - /url: https://github.com/prrrathm
+        - link "Linkedin" [ref=f4e133] [cursor=pointer]:
+          - /url: https://www.linkedin.com/in/pratham-sharma-278aab212/
+        - link "Twitter" [ref=f4e134] [cursor=pointer]:
+          - /url: https://twitter.com/prrrathm
+      - generic [ref=f4e135]:
+        - text: Built with
+        - link "Next.js" [ref=f4e136] [cursor=pointer]:
+          - /url: https://nextjs.org
+        - text: ","
+        - link "Tailwind" [ref=f4e137] [cursor=pointer]:
+          - /url: https://tailwindcss.com
+        - text: and
+        - link "Vercel" [ref=f4e138] [cursor=pointer]:
+          - /url: https://vercel.com
+        - text: .
+  - button "Open Next.js Dev Tools" [ref=f4e144] [cursor=pointer]
