@@ -46,3 +46,7 @@
 	path = clients/pratham-portfolio
 	url = https://github.com/prrrathm/pratham-portfolio.git
 	branch = main
+[submodule "services/searxng"]
+	path = services/searxng
+	url = https://github.com/searxng/searxng.git
+	branch = master
