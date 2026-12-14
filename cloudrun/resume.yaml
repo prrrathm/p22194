@@ -1,0 +1,42 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: resume
+  annotations:
+    run.googleapis.com/launch-stage: BETA
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/cpu-throttling: "false"
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "3"
+    spec:
+      containerConcurrency: 80
+      containers:
+      - image: gcr.io/PROJECT_ID/resume
+        ports:
+        - containerPort: 8080
+        env:
+        - name: RESUME_ADDR
+          value: ":8080"
+        - name: RESUME_MONGO_DATABASE
+          value: "resume"
+        - name: RESUME_MONGO_URI
+          valueFrom:
+            secretKeyRef:
+              key: "latest"
+              name: mongo-uri
+        - name: RESUME_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              key: "latest"
+              name: jwt-secret
+        resources:
+          limits:
+            cpu: "1"
+            memory: "512Mi"
+  traffic:
+  - latestRevision: true
+    percent: 100

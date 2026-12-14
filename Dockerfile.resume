@@ -1,0 +1,11 @@
+FROM golang:1.26-bookworm AS builder
+WORKDIR /src
+COPY services/resume/ ./services/resume/
+WORKDIR /src/services/resume
+RUN GOWORK=off go mod download
+RUN GOWORK=off CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/resume .
+
+FROM gcr.io/distroless/static-debian12
+COPY --from=builder /out/resume /resume
+EXPOSE 8080
+CMD ["/resume"]

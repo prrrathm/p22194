@@ -29,6 +29,11 @@ steps:
     args: ['build', '-f', 'Dockerfile.video-gen-svc', '-t', 'gcr.io/$PROJECT_ID/video-gen-svc', '.']
     id: build-video-gen-svc
 
+  # Build resume
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-f', 'Dockerfile.resume', '-t', 'gcr.io/$PROJECT_ID/resume', '.']
+    id: build-resume
+
 images:
   - 'gcr.io/$PROJECT_ID/users'
   - 'gcr.io/$PROJECT_ID/god-svc'
@@ -36,6 +41,7 @@ images:
   - 'gcr.io/$PROJECT_ID/find-my-trip'
   - 'gcr.io/$PROJECT_ID/searxng'
   - 'gcr.io/$PROJECT_ID/video-gen-svc'
+  - 'gcr.io/$PROJECT_ID/resume'
 
 options:
   logging: CLOUD_LOGGING_ONLY

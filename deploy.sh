@@ -12,7 +12,7 @@ fi
 # ─── Configuration ───────────────────────────────────────────────────────────
 PROJECT_ID="${GCP_PROJECT_ID:?Set GCP_PROJECT_ID (source .env.local first)}"
 REGION="${GCP_REGION:-asia-south2}"
-SERVICES=("searxng" "users" "god-svc" "find-my-trip" "video-gen-svc" "api-gateway")
+SERVICES=("searxng" "users" "god-svc" "find-my-trip" "video-gen-svc" "resume" "api-gateway")
 
 echo "=== p22194 Cloud Run Deployment ==="
 echo "Project: $PROJECT_ID"
@@ -114,6 +114,7 @@ USERS_URL=$(get_url "users")
 GODSVC_URL=$(get_url "god-svc")
 FMT_URL=$(get_url "find-my-trip")
 VIDEO_GEN_URL=$(get_url "video-gen-svc")
+RESUME_URL=$(get_url "resume")
 GW_URL=$(get_url "api-gateway")
 
 echo ""
@@ -123,6 +124,7 @@ echo "users:        $USERS_URL"
 echo "god-svc:      $GODSVC_URL"
 echo "find-my-trip: $FMT_URL"
 echo "video-gen:    $VIDEO_GEN_URL"
+echo "resume:       $RESUME_URL"
 echo "api-gateway:  $GW_URL"
 echo ""
 

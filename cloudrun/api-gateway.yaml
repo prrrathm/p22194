@@ -35,6 +35,8 @@ spec:
           value: "https://searxng-766511188075.asia-south2.run.app"
         - name: GATEWAY_UPSTREAM_VIDEO_GEN_URL
           value: "https://video-gen-svc-766511188075.asia-south2.run.app"
+        - name: GATEWAY_UPSTREAM_RESUME_URL
+          value: "https://resume-766511188075.asia-south2.run.app"
         - name: GATEWAY_AUTH_JWT_SECRET
           valueFrom:
             secretKeyRef:

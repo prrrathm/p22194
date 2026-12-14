@@ -50,3 +50,11 @@
 	path = services/searxng
 	url = https://github.com/searxng/searxng.git
 	branch = master
+[submodule "services/resume"]
+	path = services/resume
+	url = https://github.com/prrrathm/p22194-svc-resume.git
+	branch = main
+[submodule "clients/resume-client"]
+	path = clients/resume-client
+	url = https://github.com/prrrathm/p22194-client-resume.git
+	branch = main
